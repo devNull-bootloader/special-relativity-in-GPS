@@ -1,6 +1,6 @@
 const MODULES = {
-  altitude: "altitude_curve"
-  // TODO: gnss_comparison
+  altitude: "altitude_curve",
+  comparison: "gnss_comparison",
 };
 const FILES = ["bounded_utilities", ...Object.values(MODULES)];
 
@@ -8,14 +8,14 @@ let pyodide;
 
 async function init() {
   try {
-    const base = "https://cdn." + "jsdelivr.net/pyodide/v314.0.8/full";
+    const base = "https://cdn." + "jsdelivr.net/pyodide/v314.0.8/full/";
     const { loadPyodide } = await import(base + "pyodide.mjs");
     pyodide = await loadPyodide({ indexURL: base });
-    await pyodide.loadPackage(["numpy", "matplotlib"])
+    await pyodide.loadPackage(["numpy", "matplotlib"]);
 
     for (const name of FILES) {
       const response = await fetch(`py/${name}.py`);
-      if (!response.ok) throw new Error(`Failed to fetch py/${name}.py`)
+      if (!response.ok) throw new Error(`Failed to fetch py/${name}.py`);
       const text = await response.text();
       pyodide.FS.writeFile(`/home/pyodide/${name}.py`, text);
     }
