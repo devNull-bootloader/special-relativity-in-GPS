@@ -8,12 +8,20 @@
 </head>
 <body>
   <main>
-    <h1>Relativistische Höhenkorrektur im GPS</h1>
+    <h1>Relativistische Uhrkorrekturen im GPS</h1>
     <p id="status">Python wird geladen …</p>
-    <button id="run" disabled>Höhenkurve berechnen</button>
-    <div>
-      <img id="out" alt="Höhenkurve">
-    </div>
+
+    <section>
+      <h2>Korrektur über der Höhe</h2>
+      <button data-cmd="altitude" disabled>Höhenkurve berechnen</button>
+      <div><img id="out-altitude" alt="Uhrkorrektur in Abhängigkeit von der Höhe"></div>
+    </section>
+
+    <section>
+      <h2>Vergleich der Systeme</h2>
+      <button data-cmd="comparison" disabled>Systemvergleich berechnen</button>
+      <div><img id="out-comparison" alt="Vergleich von GPS, Galileo, GLONASS und BeiDou"></div>
+    </section>
   </main>
   <script src="main.js"></script>
 </body>
