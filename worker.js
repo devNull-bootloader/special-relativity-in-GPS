@@ -14,9 +14,9 @@ async function init() {
     await pyodide.loadPackage(["numpy", "matplotlib"])
 
     for (const name of FILES) {
-      const responce = await fetch(`py/${name}.py`);
-      if (!responce.ok) throw new Error(`Failed to fetch py/${name}.py`)
-      const text = await responce.text();
+      const response = await fetch(`py/${name}.py`);
+      if (!response.ok) throw new Error(`Failed to fetch py/${name}.py`)
+      const text = await response.text();
       pyodide.FS.writeFile(`/home/pyodide/${name}.py`, text);
     }
 

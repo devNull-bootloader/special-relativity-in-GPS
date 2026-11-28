@@ -1,42 +1,52 @@
 const statusEl = document.getElementById("status");
-const runBtn = document.getElementById("run");
-const outImg = document.getElementById("out");
+const buttons = document.querySelectorAll("button[data-cmd]");
+const urls = {};
+let pythonReady = false;
+let csvCache = null;
 
-let currentUrl = null;
 const worker = new Worker("worker.js", { type: "module" });
 
+function setButtons(disabled) {
+  buttons.forEach((b) => (b.disabled = disabled));
+}
+
+async function getCSV() {
+  if (!csvCache) {
+    const response = await fetch("data/gnss_orbital_parameters.csv");
+    if (!response.ok) throw new Error("CSV konnte nicht geladen werden");
+    csvCache = await response.text();
+  }
+  return csvCache;
+}
 
 worker.onmessage = (ev) => {
-  const { type, png, message } = ev.data;
+  const { type, cmd, png, message } = ev.data;
 
   if (type === "ready") {
+    pythonReady = true;
     statusEl.textContent = "Bereit";
-    runBtn.disabled = false;
-  } else if (type === "altitude") {
-    if (currentUrl) {
-      URL.revokeObjectURL(currentUrl);
-    }
-    const blob = new Blob([png], { type: "image/png" });
-    currentUrl = URL.createObjectURL(blob);
-    outImg.src = currentUrl;
+    setButtons(false);
+  } else if (type === "plot") {
+    if (urls[cmd]) URL.revokeObjectURL(urls[cmd]);
+    urls[cmd] = URL.createObjectURL(new Blob([png], { type: "image/png" }));
+    document.getElementById(`out-${cmd}`).src = urls[cmd];
     statusEl.textContent = "Bereit";
-    runBtn.disabled = false;
+    setButtons(false);
   } else if (type === "error") {
     statusEl.textContent = `Fehler: ${message}`;
-    runBtn.disabled = false;
+    if (pythonReady) setButtons(false);
   }
 };
 
-runBtn.addEventListener("click", async () => {
-  try {
-    runBtn.disabled = true;
-    statusEl.textContent = "Berechne Höhenkurve …";
-    const response = await fetch("data/gnss_orbital_parameters.csv");
-    if (!response.ok) throw new Error("CSV konnte nicht geladen werden.");
-    const csv = await response.text();
-    worker.postMessage({ cmd: "altitude", csv });
-  } catch (e) {
-    statusEl.textContent = `Fehler: ${String(e)}`;
-    runBtn.disabled = false;
-  }
+buttons.forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    try {
+      setButtons(true);
+      statusEl.textContent = `Berechne: ${btn.textContent} ...`;
+      worker.postMessage({ cmd: btn.dataset.cmd, csv: await getCSV() });
+    } catch (e) {
+      statusEl.textContent = `Fehler: ${e.message}`;
+      if (pythonReady) setButtons(false);
+    }
+  });
 });
