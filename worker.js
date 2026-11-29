@@ -1,6 +1,7 @@
 const MODULES = {
   altitude: "altitude_curve",
   comparison: "gnss_comparison",
+  timeseries: "bounded_effects_timeseries"
 };
 const FILES = ["bounded_utilities", ...Object.values(MODULES)];
 
