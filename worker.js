@@ -1,9 +1,11 @@
+// command -> { file: module in py/, fn: function to call, kind: "png" | "text" }
 const MODULES = {
-  altitude: "altitude_curve",
-  comparison: "gnss_comparison",
-  timeseries: "bounded_effects_timeseries"
+  altitude: { file: "altitude_curve", fn: "make_plot", kind: "png" },
+  comparison: { file: "gnss_comparison", fn: "make_plot", kind: "png" },
+  timeseries: { file: "bounded_effects_timeseries", fn: "make_plot", kind: "png" },
+  derivation: { file: "gps_derivation_printout", fn: "make_text", kind: "text" },
 };
-const FILES = ["bounded_utilities", ...Object.values(MODULES)];
+const FILES = ["bounded_utilities", ...Object.values(MODULES).map((m) => m.file)];
 
 let pyodide;
 
@@ -33,20 +35,25 @@ const ready = init();
 self.onmessage = async (ev) => {
   await ready;
   const { cmd, csv } = ev.data;
-  const name = MODULES[cmd];
+  const job = MODULES[cmd];
 
-  if (!name) {
+  if (!job) {
     postMessage({ type: "error", message: `Unbekannter Befehl: ${cmd}` });
     return;
   }
 
   try {
-    const mod = pyodide.pyimport(name);
-    const pyBytes = mod.make_plot(csv);
-    const png = pyBytes.toJs();
-    pyBytes.destroy();
+    const mod = pyodide.pyimport(job.file);
+    const result = mod[job.fn](csv);
+
+    if (job.kind === "png") {
+      const png = result.toJs();
+      result.destroy();
+      postMessage({ type: "plot", cmd, png });
+    } else {
+      postMessage({ type: "text", cmd, text: result });
+    }
     mod.destroy();
-    postMessage({ type: "plot", cmd, png });
   } catch (e) {
     postMessage({ type: "error", message: String(e) });
   }
