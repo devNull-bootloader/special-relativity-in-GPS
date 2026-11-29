@@ -20,7 +20,7 @@ async function getCSV() {
 }
 
 worker.onmessage = (ev) => {
-  const { type, cmd, png, message } = ev.data;
+  const { type, cmd, png, text, message } = ev.data;
 
   if (type === "ready") {
     pythonReady = true;
@@ -30,6 +30,10 @@ worker.onmessage = (ev) => {
     if (urls[cmd]) URL.revokeObjectURL(urls[cmd]);
     urls[cmd] = URL.createObjectURL(new Blob([png], { type: "image/png" }));
     document.getElementById(`out-${cmd}`).src = urls[cmd];
+    statusEl.textContent = "Bereit";
+    setButtons(false);
+  } else if (type === "text") {
+    document.getElementById(`out-${cmd}`).textContent = text;
     statusEl.textContent = "Bereit";
     setButtons(false);
   } else if (type === "error") {
