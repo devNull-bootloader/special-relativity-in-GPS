@@ -34,7 +34,18 @@
       <button data-cmd="derivation" disabled>Herleitung berechnen</button>
       <pre id="out-derivation"></pre>
     </section>
+
+    <section>
+      <h2>Positionsfehler über 24 Stunden</h2>
+      <button data-cmd="position" disabled>Animation berechnen</button>
+      <canvas id="out-position" width="1200" height="800"></canvas>
+      <div class="controls">
+        <button id="play-position" disabled>Pause</button>
+        <input type="range" id="seek-position" min="0" value="0" disabled>
+      </div>
+    </section>
   </main>
+  <script src="anim.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
