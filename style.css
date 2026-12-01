@@ -4,3 +4,6 @@ button:disabled { cursor: not-allowed; opacity: 0.6; }
 img { max-width: 100%; margin-top: 1.5rem; display: block; }
 pre { overflow-x: auto; font-size: 13px; }
 img { max-width: 100%; height: auto; }
+canvas { max-width: 100%; height: auto; display: block; }
+.controls { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+.controls input[type="range"] { flex: 1; }
