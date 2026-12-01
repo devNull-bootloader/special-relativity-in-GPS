@@ -20,7 +20,7 @@ async function getCSV() {
 }
 
 worker.onmessage = (ev) => {
-  const { type, cmd, png, text, message } = ev.data;
+  const { type, cmd, png, text, data, message } = ev.data;
 
   if (type === "ready") {
     pythonReady = true;
@@ -34,6 +34,10 @@ worker.onmessage = (ev) => {
     setButtons(false);
   } else if (type === "text") {
     document.getElementById(`out-${cmd}`).textContent = text;
+    statusEl.textContent = "Bereit";
+    setButtons(false);
+  } else if (type === "json") {
+    startAnimation(cmd, JSON.parse(data));
     statusEl.textContent = "Bereit";
     setButtons(false);
   } else if (type === "error") {
