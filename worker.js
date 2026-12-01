@@ -1,9 +1,10 @@
-// command -> { file: module in py/, fn: function to call, kind: "png" | "text" }
+// command -> { file: module in py/, fn: function to call, kind: "png" | "text" | "json" }
 const MODULES = {
   altitude: { file: "altitude_curve", fn: "make_plot", kind: "png" },
   comparison: { file: "gnss_comparison", fn: "make_plot", kind: "png" },
   timeseries: { file: "bounded_effects_timeseries", fn: "make_plot", kind: "png" },
   derivation: { file: "gps_derivation_printout", fn: "make_text", kind: "text" },
+  position: { file: "position_error", fn: "make_data", kind: "json" },
 };
 const FILES = ["bounded_utilities", ...Object.values(MODULES).map((m) => m.file)];
 
@@ -50,6 +51,8 @@ self.onmessage = async (ev) => {
       const png = result.toJs();
       result.destroy();
       postMessage({ type: "plot", cmd, png });
+    } else if (job.kind === "json") {
+      postMessage({ type: "json", cmd, data: result });
     } else {
       postMessage({ type: "text", cmd, text: result });
     }
