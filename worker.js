@@ -5,6 +5,7 @@ const MODULES = {
   timeseries: { file: "bounded_effects_timeseries", fn: "make_plot", kind: "png" },
   derivation: { file: "gps_derivation_printout", fn: "make_text", kind: "text" },
   position: { file: "position_error", fn: "make_data", kind: "json" },
+  multi: { file: "multi_orbit_time_dilation", fn: "make_data", kind: "json"}
 };
 const FILES = ["bounded_utilities", ...Object.values(MODULES).map((m) => m.file)];
 

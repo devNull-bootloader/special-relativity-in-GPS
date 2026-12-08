@@ -45,13 +45,38 @@ function dot(ctx, x, y, color) {
   ctx.fill();
 }
 
+// Multi-line text in a rounded box
+function drawLabelBox(ctx, lines, x, y, o) {
+  ctx.save();
+  ctx.font = `${o.bold ? "bold " : ""}${o.size}px ${FONT}`;
+  const lh = o.size * 1.3;
+  const w = Math.max(...lines.map((l) => ctx.measureText(l).width)) + o.pad * 2;
+  const h = lines.length * lh + o.pad * 2;
+  const left = o.anchor === "right" ? x - w : x - w / 2;
+  const top = y - h / 2;
+  ctx.globalAlpha = o.fillAlpha;
+  ctx.fillStyle = o.fill;
+  ctx.strokeStyle = o.edge;
+  ctx.lineWidth = o.edgeW;
+  ctx.beginPath();
+  ctx.roundRect(left, top, w, h, 5);
+  ctx.fill();
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = o.text;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  lines.forEach((line, k) => ctx.fillText(line, left + w / 2, top + o.pad + lh * (k + 0.5)));
+  ctx.restore();
+}
+
 // one entry per animation
 const ANIMATIONS = {
   position: {
     count: (d) => d.hours.length,
     fps: (d) => d.fps,
     draw(ctx, W, H, d, i) {
-      const S = 640;                 // square plot area
+      const S = 640;
       const L = (W - S) / 2;
       const T = 70;
       const X = (x) => L + ((x + 1) / 14) * S;
@@ -133,7 +158,8 @@ const ANIMATIONS = {
         right, T + S * 0.12, "#f08080", true
       );
 
-      // legend      const lx = L + 12;
+      // legend
+      const lx = L + 12;
       const ly = T + 12;
       ctx.save();
       ctx.font = `15px ${FONT}`;
@@ -157,6 +183,172 @@ const ANIMATIONS = {
       ctx.strokeStyle = "#d62728";
       ctx.beginPath(); ctx.moveTo(lx + 12, ly + 72); ctx.lineTo(lx + 46, ly + 72); ctx.stroke();
       ctx.fillText("Uncorrected GPS (without Einstein)", lx + 62, ly + 72);
+      ctx.restore();
+    },
+  },
+
+  multi: {
+    count: (d) => d.earth_angle.length,
+    fps: (d) => d.fps,
+    draw(ctx, W, H, d, i) {
+      const S = 880;
+      const L = (W - S) / 2;
+      const T = 70;
+      const k = S / 100000;
+      const X = (v) => L + (v + 50000) * k;
+      const Y = (v) => T + S - (v + 50000) * k;
+
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, W, H);
+
+      // grid and tick labels
+      ctx.font = `13px ${FONT}`;
+      for (let v = -50000; v <= 50000; v += 10000) {
+        ctx.strokeStyle = "rgba(0,0,0,0.15)";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(X(v), T);
+        ctx.lineTo(X(v), T + S);
+        ctx.moveTo(L, Y(v));
+        ctx.lineTo(L + S, Y(v));
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#000";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        ctx.fillText(String(v), X(v), T + S + 6);
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        ctx.fillText(String(v), L - 8, Y(v));
+      }
+      ctx.strokeStyle = "#000";
+      ctx.strokeRect(L, T, S, S);
+
+      // title and axis labels
+      ctx.fillStyle = "#000";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `bold 20px ${FONT}`;
+      ctx.fillText("Multi-Orbit Time Dilation Visualization: 24-Hour Accumulation", W / 2, 34);
+      ctx.font = `bold 16px ${FONT}`;
+      ctx.fillText("Distance (km)", L + S / 2, T + S + 40);
+      ctx.save();
+      ctx.translate(L - 78, T + S / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText("Distance (km)", 0, 0);
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(L, T, S, S);
+      ctx.clip();
+
+      // orbital tracks and labels
+      d.sats.forEach((s, n) => {
+        ctx.globalAlpha = 0.5;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(X(0), Y(0), s.radius_km * k, 0, 2 * Math.PI);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        const a = Math.PI / 4 + (2 * Math.PI * n) / d.sats.length;
+        drawLabelBox(ctx, [s.name, `(${s.alt_km} km)`], X(s.radius_km * Math.cos(a)), Y(s.radius_km * Math.sin(a)), {
+          size: 11, bold: true, pad: 5, anchor: "center",
+          text: s.color, fill: "#fff", fillAlpha: 0.7, edge: s.color, edgeW: 1.5,
+        });
+      });
+
+      // Earth with rotation marker
+      ctx.globalAlpha = 0.9;
+      ctx.fillStyle = "#2a7f2a";
+      ctx.strokeStyle = "#1a5f1a";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(X(0), Y(0), d.earth_radius_km * k, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      const ea = d.earth_angle[i];
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(X(0), Y(0));
+      ctx.lineTo(X(d.earth_radius_km * Math.cos(ea)), Y(d.earth_radius_km * Math.sin(ea)));
+      ctx.stroke();
+
+      // satellites
+      d.sats.forEach((s) => {
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(X(s.x[i]), Y(s.y[i]));
+        ctx.lineTo(X(s.x_toward[i]), Y(s.y_toward[i]));
+        ctx.stroke();
+      });
+      d.sats.forEach((s) => {
+        ctx.beginPath();
+        ctx.arc(X(s.x[i]), Y(s.y[i]), 7, 0, 2 * Math.PI);
+        ctx.fillStyle = s.color;
+        ctx.fill();
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      // clock counters
+      d.sats.forEach((s, n) => {
+        const dil = s.dilation[i];
+        const fast = dil >= 0;
+        drawLabelBox(
+          ctx,
+          [s.name, `${fast ? "+" : ""}${dil.toFixed(2)} μs ${fast ? "FAST" : "SLOW"}`],
+          X(48000), Y(40000 - n * 8500),
+          {
+            size: 14, bold: true, pad: 7, anchor: "right",
+            text: fast ? "#008000" : "#ff0000", fill: "#fff", fillAlpha: 0.85, edge: s.color, edgeW: 2.5,
+          }
+        );
+      });
+
+      // legend (lower left)
+      const rows = d.sats.length;
+      const lw = 270;
+      const lh = 44 + rows * 24;
+      const lx = L + 12;
+      const ly = T + S - 12 - lh;
+      ctx.save();
+      ctx.globalAlpha = 0.9;
+      ctx.fillStyle = "#fff";
+      ctx.strokeStyle = "#888";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(lx, ly, lw, lh, 4);
+      ctx.fill();
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#000";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `14px ${FONT}`;
+      ctx.fillText("Time Dilation Rates", lx + lw / 2, ly + 20);
+      ctx.textAlign = "left";
+      ctx.font = `13px ${FONT}`;
+      d.sats.forEach((s, n) => {
+        const y = ly + 50 + n * 24;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(lx + 12, y);
+        ctx.lineTo(lx + 48, y);
+        ctx.stroke();
+        ctx.fillStyle = "#000";
+        const sign = s.dilation_us_per_day >= 0 ? "+" : "";
+        ctx.fillText(`${s.name}: ${sign}${s.dilation_us_per_day.toFixed(1)} μs/day`, lx + 58, y);
+      });
       ctx.restore();
     },
   },
