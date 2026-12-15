@@ -13,7 +13,7 @@ SATELLITES = [
     ("GPS", 20200, 0.015, "#44ff44"),
     ("Galileo", 23222, 0.000394, "#44aaff"),
     ("GLONASS", 19100, 0.0015, "#ff4444"),
-    ("BeiDou", 21528, 0.006801, "aa44ff")
+    ("BeiDou", 21528, 0.006801, "#aa44ff")
 ]
 
 # Ground station
@@ -89,10 +89,10 @@ for frame in range(FRAMES):
             "position_error_km": position_error_km
         })
 
-        frame_data.append({
-            "earth_angle": earth_angle,
-            "sat_positions": sat_positions,
-        })
+    frame_data.append({
+        "earth_angle": earth_angle,
+        "sat_positions": sat_positions,
+    })
 
 
 def make_data(csv_text):
