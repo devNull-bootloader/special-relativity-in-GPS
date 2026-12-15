@@ -34,9 +34,11 @@ Einer seiner Gründe war, dass iPhones die empfangene GPS-Zeit mit der Addition 
 
 Daher habe ich die Frage gestellt, woher diese Schaltsekunden kommen und was für eine Wirkung sie haben. So bin ich auf die aktuelle Forschungsfrage für das Projekt gekommen.
 
-== Orbitalradius bei wahrer Anomalie
+#line(length: 100%)
 
-Der Abstand vom Erdmittelpunkt zum Satelliten bei wahrer Anomalie $nu$ wird durch die *Orbitalgleichung* gegeben:
+#align(center, text(size: 20pt, weight: "bold")[
+  Hintergrund und theoretische Grundlagen
+])
 
 $ r(nu) = frac(a(1 - e^2), 1 + e cos(nu)) $
 
