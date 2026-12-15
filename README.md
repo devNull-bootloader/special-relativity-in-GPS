@@ -67,7 +67,7 @@ python simulations/altitude_correction_curve.py
 python simulations/gnss_comparison_chart.py
 ```
 
-Or go to the main site for this whole repo to access all simulations [here](https://devNull-bootloader.github.io/special-relativity-in-GPS/).
+Or go to the main site for this whole repo to access all simulations [here](https://devNull-bootloader.github.io/special-relativity-in-GPS/). Currently still in German, although the English version will come soon (or may replace the German version).
 
 The derivations are written in Typst. Open them with Tinymist in VS Code or compile with the Typst CLI.
 
