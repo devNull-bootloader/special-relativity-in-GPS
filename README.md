@@ -67,6 +67,8 @@ python simulations/altitude_correction_curve.py
 python simulations/gnss_comparison_chart.py
 ```
 
+Or go to the main site for this whole repo to access all simulations [here](https://devNull-bootloader.github.io/special-relativity-in-GPS/).
+
 The derivations are written in Typst. Open them with Tinymist in VS Code or compile with the Typst CLI.
 
 ## Einstein-Maps
@@ -85,7 +87,7 @@ python einstein-maps/server/app.py
 
 Then open `http://localhost:5000`.
 
-Or go to the main site for this whole repo [here](https://special-relativity-in-gps.onrender.com/).
+_(In progress: Porting Einstein-Maps to the repo page)_
 
 Some notes on what is real and what is simplified:
 
