@@ -1,3 +1,4 @@
+// TODO: allow user to enter own starting point
 const $ = (id) => document.getElementById(id);
 
 const worker = new Worker("maps-worker.js", { type: "module" });
