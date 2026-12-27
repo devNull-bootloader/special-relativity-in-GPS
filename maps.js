@@ -41,7 +41,7 @@ worker.onmessage = (ev) => {
     start();
   } else if (type === "error") {
     $("status").className = "";
-    $("status").textContent = `Fehler: ${message}`;
+    $("status").textContent = `${t("error")}: ${message}`;
   }
 };
 
@@ -107,9 +107,9 @@ function start() {
       "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=de" +
       `&viewbox=${BREMEN_VIEWBOX}&q=${encodeURIComponent(query)}`;
     const res = await fetch(url);
-    if (!res.ok) throw new Error("Adresssuche nicht erreichbar");
+    if (!res.ok) throw new Error(t("err_geocode"));
     const hits = await res.json();
-    if (!hits.length) throw new Error("Ziel nicht gefunden");
+    if (!hits.length) throw new Error(t("err_notfound"));
     return L.latLng(parseFloat(hits[0].lat), parseFloat(hits[0].lon));
   }
 
@@ -118,9 +118,9 @@ function start() {
       "https://router.project-osrm.org/route/v1/driving/" +
       `${from.lng},${from.lat};${to.lng},${to.lat}?overview=full&geometries=geojson`;
     const res = await fetch(url);
-    if (!res.ok) throw new Error("Routing nicht erreichbar");
+    if (!res.ok) throw new Error(t("err_routing"));
     const data = await res.json();
-    if (data.code !== "Ok") throw new Error("Keine Route gefunden");
+    if (data.code !== "Ok") throw new Error(t("err_noroute"));
     return data.routes[0].geometry.coordinates.map(([lon, lat]) => [lat, lon]);
   }
 
@@ -156,7 +156,7 @@ function start() {
     believedMarker.setLatLng(state.believed);
 
     $("h-time").textContent = fmtClock(e.sim_s);
-    $("h-sec").textContent = state.mode === "none" ? fmtDist(e.secular_m) : "korrigiert";
+    $("h-sec").textContent = state.mode === "none" ? fmtDist(e.secular_m) : t("corrected");
     $("h-ecc").textContent = `${e.ecc_ns.toFixed(1)} ns`;
     $("h-sag").textContent = `${e.sagnac_ns.toFixed(1)} ns`;
     $("h-tot").textContent = fmtDist(e.range_m);
@@ -171,7 +171,7 @@ function start() {
     ev.preventDefault();
     const q = $("dest").value.trim();
     if (!q) return;
-    setStatus("Suche …");
+    setStatus(t("searching"));
     try {
       state.dest = await geocode(q);
       destMarker.setLatLng(state.dest).addTo(map);
