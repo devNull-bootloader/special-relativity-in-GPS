@@ -7,3 +7,4 @@ img { max-width: 100%; height: auto; }
 canvas { max-width: 100%; height: auto; display: block; }
 .controls { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
 .controls input[type="range"] { flex: 1; }
+.lang { font-size: 13px; padding: 5px 10px; margin: 0 0 12px; }

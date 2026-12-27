@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,17 +9,18 @@
 </head>
 <body class="loading">
     <aside>
-        <a class="back" href="index.html">Zu den Simulationen</a>
+        <a class="back" href="index.html" data-i18n="back">Back to the simulations</a>
+        <div><button id="lang" class="lang"></button></div>
         <h1>Einstein-Maps</h1>
-        <p class="sub">Navigation ohne Relativitätskorrekturen</p>
+        <p class="sub" data-i18n="subtitle">Navigation without relativity correction</p>
 
         <form id="search">
-            <input id="dest" type="text" placeholder="Ziel eingeben" autocomplete="off">
-            <button type="submit">Route</button>
+            <input id="dest" type="text" data-i18n-ph="dest_ph" placeholder="Enter destination" autocomplete="off">
+            <button type="submit" data-i18n="route">Route</button>
         </form>
-        <p id="status" class="info">Python wird geladen...</p>
+        <p id="status" class="info" data-i18n="status_loading">Loading Python...<p>
 
-        <h2>Satellitensystem</h2>
+        <h2 data-i18n="sec_system">Satellite system</h2>
         <div class="seg" id="systems">
             <button data-v="GPS" class="on">GPS</button>
             <button data-v="Galileo">Galileo</button>
@@ -27,39 +28,39 @@
             <button data-v="BeiDou">BeiDou</button>
         </div>
 
-        <h2>Korrektur</h2>
+        <h2 data-i18n="sec_mode">Correction</h2>
         <div class="seg" id="modes">
-            <button data-v="full">Voll</button>
-            <button data-v="secular_only">Nur säkular</button>
-            <button data-v="none">Keine</button>
+            <button data-v="full" data-i18n="mode_full">Full</button>
+            <button data-v="secular_only" data-i18n="mode_sec">Secular only</button>
+            <button data-v="none" class="on" data-i18n="mode_none">None</button>
         </div>
 
-        <h2>Fehler</h2>
+        <h2 data-i18n="error">Error</h2>
         <dl>
-            <dt>Simulierte Zeit</dt><dd id="h-time">-</dd>
-            <dt>Säkulare Drift</dt><dd id="h-sec">-</dd>
-            <dt>Exzentrizität</dt><dd id="h-ecc">-</dd>
-            <dt>Sagnac</dt><dd id="h-sag">-</dd>
-            <dt class="total">Positionsfehler</dt><dd class="total" id="h-tot">-</dd>
+            <dt data-i18n="sim_time">Simulated time</dt><dd id="h-time">–</dd>
+            <dt data-i18n="sec_drift">Secular drift</dt><dd id="h-sec">–</dd>
+            <dt data-i18n="ecc">Eccentricity</dt><dd id="h-ecc">–</dd>
+            <dt data-i18n="sagnac">Sagnac</dt><dd id="h-sag">–</dd>
+            <dt class="total" data-i18n="pos_error">Position error</dt><dd class="total" id="h-tot">–</dd>
         </dl>
 
         <div class="legend">
-            <span><i class="k true"></i>Wahre Position</span>
-            <span><i class="k bel"></i>Angenommene Position</span>
-            <span><i class="k line-g"></i>Richtige Route</span>
-            <span><i class="k line-r"></i>Angezeigte Route</span>
+            <span><i class="k true"></i><b data-i18n="leg_true">True position</b></span>
+            <span><i class="k bel"></i><b data-i18n="leg_bel">Assumed position</b></span>
+            <span><i class="k line-g"></i><b data-i18n="leg_correct">Correct route</b></span>
+            <span><i class="k line-r"></i><b data-i18n="leg_shown">Displayed route</b></span>
         </div>
 
-        <label class="exag"><input type="checkbox" id="exag"> Fehler x50 darstellen (nicht maßstäblich)</label>
-        <button id="reset" class="plain">Simulation zurücksetzen</button>
+        <label class="exag"><input type="checkbox" id="exag"> <span data-i18n="exag">Show error x50 (not to scale)</span></label>
+        <button id="reset" class="plain" data-i18n="reset">Reset simulation</button>
 
-        <p class="note">1 s = 10 min Simulationszeit. Vereinfacht: Entfernungsfehler eines
-                      Satelliten, auf eine Position abgebildet; Richtung fest 45°.</p>
+        <p class="note" data-i18n="note">1 s = 10 min simulated time. Simplified: range error of one satellite, mapped onto a position; direction fixed at 45°.</p>
     </aside>
 
     <div id="map"></div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="i18n.js"></script>
     <script src="maps.js"></script>
 </body>
 </html>

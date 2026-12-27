@@ -107,3 +107,4 @@ dd.total { font-size: 20px; font-weight: 600; color: var(--red); }
 .back { display: inline-block; margin-bottom: 14px; font-size: 13px; color: var(--mute); }
 #status.info { color: var(--mute); }
 body.loading form, body.loading .seg, body.loading .exag, body.loading .plain { opacity: 0.45; pointer-events: none; }
+.lang { font-size: 13px; padding: 5px 10px; margin: 0 0 12px; }
