@@ -1,72 +1,74 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spezielle Relativitätstheorie im GPS</title>
+  <title>Special Relativity in GPS</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <h1>Relativistische Uhrkorrekturen im GPS</h1>
-    <p id="status">Python wird geladen ...</p>
+    <button id="lang" class="lang"></button>
+    <h1 data-i18n="h1">Relativistic clock corrections in GPS</h1>
+    <p id="status" data-i18n="status_loading">Loading Python...</p>
 
-    <p><a href="maps.html">Einstein-Maps: Navigation mit Relativitätsfehler →</a></p>
+    <p><a href="maps.html" data-i18n="link_maps">Einstein-Maps: navigation with relativity error -></a></p>
 
     <section>
-      <h2>Korrektur über der Höhe</h2>
-      <button data-cmd="altitude" disabled>Höhenkurve berechnen</button>
-      <div><img id="out-altitude" alt="Uhrkorrektur in Abhängigkeit von der Höhe"></div>
+        <h2 data-i18n="sec_altitude">Correction versus altitude</h2>
+        <button data-cmd="altitude" disabled data-i18n="btn_altitude">Compute altitude curve</button>
+        <div><img id="out-altitude" data-i18n-alt="alt_altitude" alt="Clock correction as a function of altitude"></div>
     </section>
 
     <section>
-      <h2>Vergleich der Systeme</h2>
-      <button data-cmd="comparison" disabled>Systemvergleich berechnen</button>
-      <div><img id="out-comparison" alt="Vergleich von GPS, Galileo, GLONASS und BeiDou"></div>
+        <h2 data-i18n="sec_comparison">Comparison of systems</h2>
+        <button data-cmd="comparison" disabled data-i18n="btn_comparison">Compute system comparison</button>
+        <div><img id="out-comparison" data-i18n-alt="alt_comparison" alt="Comparison of GPS, Galileo, GLONASS and BeiDou"></div>
     </section>
 
     <section>
-      <h2>Begrenzte Effekte</h2>
-      <button data-cmd="timeseries" disabled>Zeitreihe berechnen</button>
-      <div><img id="out-timeseries" alt="Exzentrizität und Sagnac-Effekt über 24 Stunden"></div>
+        <h2 data-i18n="sec_bounded">Bounded effects</h2>
+        <button data-cmd="timeseries" disabled data-i18n="btn_timeseries">Compute time series</button>
+        <div><img id="out-timeseries" data-i18n-alt="alt_timeseries" alt="Eccentricity and Sagnac effect over 24 hours"></div>
     </section>
 
     <section>
-      <h2>Herleitung Schritt für Schritt</h2>
-      <button data-cmd="derivation" disabled>Herleitung berechnen</button>
-      <pre id="out-derivation"></pre>
+        <h2 data-i18n="sec_derivation">Step-by-step derivation</h2>
+        <button data-cmd="derivation" disabled data-i18n="btn_derivation">Compute derivation</button>
+        <pre id="out-derivation"></pre>
     </section>
 
     <section>
-      <h2>Positionsfehler über 24 Stunden</h2>
-      <button data-cmd="position" disabled>Animation berechnen</button>
-      <canvas id="out-position" width="1200" height="800"></canvas>
-      <div class="controls">
-        <button id="play-position" disabled>Pause</button>
-        <input type="range" id="seek-position" min="0" value="0" disabled>
-      </div>
-    </section>
-
-    <section>
-        <h2>Zeitdilation auf verschiedenen Bahnen</h2>
-        <button data-cmd="multi" disabled>Animation berechnen</button>
-        <canvas id="out-multi" width="1100" height="1000"></canvas>
+        <h2 data-i18n="sec_position">Position error over 24 hours</h2>
+        <button data-cmd="position" disabled data-i18n="btn_anim">Compute animation</button>
+        <canvas id="out-position" width="1200" height="800"></canvas>
         <div class="controls">
-            <button id="play-multi" disabled>Pause</button>
-            <input type="range" id="seek-multi" min="0" value="O" disabled>
+            <button id="play-position" disabled data-i18n="pause">Pause</button>
+            <input type="range" id="seek-position" min="0" value="0" disabled>
         </div>
     </section>
 
     <section>
-        <h2>Begrenzte Effekte in Bewegung</h2>
-        <button data-cmd="bounded" disabled>Animation berechnen</button>
+        <h2 data-i18n="sec_multi">Time dilation on different orbits</h2>
+        <button data-cmd="multi" disabled data-i18n="btn_anim">Compute animation</button>
+        <canvas id="out-multi" width="1100" height="1000"></canvas>
+        <div class="controls">
+            <button id="play-multi" disabled data-i18n="pause">Pause</button>
+            <input type="range" id="seek-multi" min="0" value="0" disabled>
+        </div>
+    </section>
+
+    <section>
+        <h2 data-i18n="sec_bounded_anim">Bounded effects in motion</h2>
+        <button data-cmd="bounded" disabled data-i18n="btn_anim">Compute animation</button>
         <canvas id="out-bounded" width="1200" height="1050"></canvas>
         <div class="controls">
-            <button id="play-bounded" disabled>Pause</button>
+            <button id="play-bounded" disabled data-i18n="pause">Pause</button>
             <input type="range" id="seek-bounded" min="0" value="0" disabled>
         </div>
     </section>
   </main>
+  <script src="i18n.js"></script>
   <script src="anim.js"></script>
   <script src="main.js"></script>
 </body>
