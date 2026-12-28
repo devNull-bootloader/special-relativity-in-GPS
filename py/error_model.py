@@ -16,9 +16,9 @@ CSV_CANDIDATES = [
 CSV_PATH = next((os.path.normpath(p) for p in CSV_CANDIDATES if os.path.exists(p)), None)
 if CSV_PATH is None:
     raise FileNotFoundError("gnss_orbital_parameters.csv not found. Tried: " + ", ".join(CSV_CANDIDATES))
-TIME_SCALE = 600 # TODO: tune if required
+TIME_SCALE = 600
 BEARING_DEG = 45
-STATION = (53.1, 8.8, 10) # TODO: replace with real venue
+STATION = (53.07546385519564, 8.810274749966219, 15)
 
 ECC = {"GPS": 0.015, "Galileo": 0.000394, "GLONASS": 0.0015, "BeiDou": 0.006801}
 NS_TO_M = c * 1e-9
