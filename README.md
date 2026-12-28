@@ -112,6 +112,7 @@ Some notes on what is real and what is simplified:
 - Time is sped up so that 1 second is 10 minutes. Otherwise nobody would see an error that grows over a day.
 - The real error is a range error for one satellite. The app turns it into a position offset in a fixed direction (45°). A real receiver would combine several satellites and absorb part of this in its own clock.
 - The eccentricities are model values, not taken from broadcast ephemerides. Real satellites differ from each other.
+- The starting location is FIXED. It points to a building in Bremen, Germany called "Haus der Wissenschaft", meaning House of Science in English. Future updates may or may not remove this restriction ツ
 
 In the Flask version, the app uses a single clock for all users, so one reset affects everyone. On the live site every visitor has their own clock. You may call that a bug, although I'd call it a fun quirk ;-)
 
