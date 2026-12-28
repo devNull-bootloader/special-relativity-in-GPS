@@ -52,7 +52,10 @@ const I18N = {
     err_geocode: "Address search unavailable",
     err_notfound: "Destination not found",
     err_routing: "Routing unavailable",
-    err_noroute: "No route found"
+    err_noroute: "No route found",
+    sec_docs: "Scientific papers",
+    doc_derivations: "Full derivations (as PDF)",
+    doc_appendices: "Appendices (as PDF)"
   },
   de: {
     lang_btn: "English",
@@ -107,6 +110,9 @@ const I18N = {
     err_notfound: "Ziel nicht gefunden",
     err_routing: "Routing nicht erreichbar",
     err_noroute: "Keine Route gefunden",
+    sec_docs: "Wissenschaftliche Arbeiten",
+    doc_derivations: "Vollständige Herleitungen (als PDF)",
+    doc_appendices: "Anhänge (als PDF)"
   }
 };
 
