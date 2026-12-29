@@ -64,7 +64,7 @@ Das Projekt wurde in der "Jugend-Forscht-AG" am Kippenberg-Gymnasium konzipiert.
 
 Einer seiner Gründe war, dass iPhones die empfangene GPS-Zeit mit der Addition von Schaltsekunden korrigierte, wobei Android-Smartphones damals dies nicht taten.
 
-Daher habe ich die Frage gestellt, woher diese Schaltsekunden kommen und was für eine Wirkung sie haben. So bin ich auf die aktuelle Forschungsfrage für das Projekt gekommen.
+Daher habe ich die Frage gestellt, woher diese Schaltsekunden kommen und was für eine Wirkung sie haben. Obwohl Schaltsekunden aufgrund der Irregularität der Erdrotation auftreten, habe ich auch bei meine Recherche über die Effekte der Zeitdilation bei GPS-Satelliten erfahren. So bin ich auf die aktuelle Forschungsfrage für das Projekt gekommen.
 
 == Fragestellung und Zielsetzung
 
