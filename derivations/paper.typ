@@ -1,23 +1,54 @@
-#set document(title: "Wenn Einstein fehlt, versagt GPS: Relativistische Uhrkorrekturen in GPS, Galileo, GLONASS und BeiDou")
+#set document(title: "Wenn Einstein fehlt, versagt GPS: Relativistische Uhrkorrekturen in GNSS-Systemen")
+
+// Hinweisboxen: false setzen, bevor du Seiten zählst oder abgibst
+#let hinweise = true
+#let hinweis(body) = if hinweise {
+  block(width: 100%, inset: 8pt, fill: rgb("#fff4ce"), radius: 3pt,
+    text(size: 10pt, lang: "en", body))
+}
+
+// Formale Vorgaben (Teilnahmebedingungen 6.5.2)
+#set page(paper: "a4", margin: (left: 2.5cm, right: 2.5cm, top: 2.5cm, bottom: 2cm))
+#set text(font: ("Times New Roman", "TeX Gyre Termes", "Liberation Serif"), size: 11pt, lang: "de",
+  top-edge: 0.8em, bottom-edge: -0.2em)
+#set par(leading: 0.75em, spacing: 1.2em, justify: true)
+#set heading(numbering: (..n) => if n.pos().len() > 1 { let i = n.pos().last(); if i < 10 [0#i.] else [#i.] })
+#show heading: set block(above: 1.4em, below: 1em)
+
+// ---------- Deckblatt (zählt nicht) ----------
+#align(center + horizon)[
+  #text(size: 21pt, weight: "bold")[
+    Wenn Einstein fehlt, versagt GPS: Relativistische Uhrkorrekturen in GNSS-Systemen
+  ]
+  #v(1em)
+  #text(size: 15pt)[Ein Projekt von Urvish Lanje (2027)]
+  // Optional: Grafik wie letztes Jahr, Schule, Fachgebiet
+]
+#pagebreak()
+
+// ---------- Projektüberblick (zählt nicht) ----------
+#heading(numbering: none, outlined: false)[Projektüberblick]
+
+#hinweis[One page at most, written last, for someone with no physics background: problem, what you did, main numbers, what it means.]
+#pagebreak()
+
+#[
+  #set par(leading: 0.4em)
+  #set block(spacing: 0.5em)
+  #outline(title: [Inhaltsverzeichnis], depth: 2, indent: 1em)
+]
+#pagebreak()
+
+// ========== Ab hier zählen die 15 Seiten ==========
 #set page(numbering: "1")
-#set text(font: "New Computer Modern", size: 11pt, lang: "de")
-#set heading(numbering: none)
+#counter(page).update(1)
 
-#align(center, text(size: 21pt, weight: "bold")[
-  Wenn Einstein fehlt, versagt GPS: Relativistische Uhrkorrekturen in GNSS-Systemen
-])
+= Einleitung
 
-#align(center, text(size: 15pt)[
-  Ein Projekt von Urvish Lanje (2027)
-])
+== Kurzfassung
 
+#hinweis[About 0.5 page. Your text is below. Add one or two sentences on the main result.]
 
-#align(center, text(size: 20pt, weight: "bold")[
-  Einleitung
-])
-
-= Kurzfassung
-#v(0.5em)
 In diesem Projekt untersuche ich, warum Uhrkorrekturen in GNSS-Systeme, die durch Einsteins Relativitätstheorie entstehen, nötig sind und was genau ohne diese Korrekturen passieren würde.
 
 Für die Vorgehensweise und Visualisierung habe ich verschiedene Methoden verwendet, unter anderem:
@@ -25,20 +56,43 @@ Für die Vorgehensweise und Visualisierung habe ich verschiedene Methoden verwen
 - physikalische/mathematische Methoden, wie z.B. die Newton-Raphson-Iteration und die Taylorreihenentwicklung
 - numerische Datenananalyse und Komputationen von öffentliche Daten zu GNSS-Systemen
 
-#v(2em)
-= Ideenfindung
-#v(0.5em)
+== Ideenfindung
+
+#hinweis[About 0.5 page. Cite the interview. Check the leap second link: what do leap seconds have to do with relativity, and in which direction are they applied to GPS time? Make the step to your actual question explicit.]
+
 Das Projekt wurde in der "Jugend-Forscht-AG" am Kippenberg-Gymnasium konzipiert. Auf der Suche nach physikorientierte Projektideen stieß ich auf ein Interview mit dem bekanntem Physiker Neil deGrasse Tyson im Jahr 2012, wo er seine Vorliebe zu Apple-Geräten erklärte.
 
 Einer seiner Gründe war, dass iPhones die empfangene GPS-Zeit mit der Addition von Schaltsekunden korrigierte, wobei Android-Smartphones damals dies nicht taten.
 
 Daher habe ich die Frage gestellt, woher diese Schaltsekunden kommen und was für eine Wirkung sie haben. So bin ich auf die aktuelle Forschungsfrage für das Projekt gekommen.
 
-#line(length: 100%)
+== Fragestellung und Zielsetzung
 
-#align(center, text(size: 20pt, weight: "bold")[
-  Hintergrund und theoretische Grundlagen
-])
+#hinweis[About 0.3 page. State the research question in one sentence, then 2 or 3 goals that your Fazit answers one by one.]
+
+
+= Hintergrund und theoretische Grundlagen
+
+#hinweis[About 5 pages in total. Only what the reader needs to follow your results.]
+== Wie GPS die Position bestimmt
+
+#hinweis[Signal travel time, pseudorange, why a clock error becomes a distance error. A small sketch helps.]
+
+== Spezielle Relativität
+
+#hinweis[Your light clock derivation, gamma, the approximation for small v, the formula per day. Source: derivations.typ.]
+
+== Allgemeine Relativität
+
+#hinweis[Schwarzschild weak field, ratio of the two clock rates, formula per day. Say what you derived yourself and what you took from literature.]
+
+== Nettokorrektur und Nullpunkt-Höhe
+
+#hinweis[Add SR and GR. Derive r = 3R_E/2 and name its assumptions (ground clock at rest, spherical Earth).]
+
+== Orbitalradius bei wahrer Anomalie
+
+#hinweis[Add an intro sentence and say what e and nu are.]
 
 $ r(nu) = frac(a(1 - e^2), 1 + e cos(nu)) $
 
@@ -70,34 +124,17 @@ $ T approx 43200 text(" s") approx 12 text(" Stunden") $
 
 == Mittlere Anomalie aus Zeit
 
+#hinweis[Add the Kepler equation and your Newton-Raphson solver here (your Kurzfassung mentions it).]
+
 Die mittlere Anomalie ändert sich proportional zur Zeit:
 
 $ M(t) = M_0 + frac(2 pi t, T) $
 
 wobei $M_0$ die mittlere Anomalie zur Epochenzeit $t_0$ ist. Für die Simulationen setzt man $M_0 = 0$ bei $t = 0$.
 
-#line(length: 100%)
+== Exzentrizitäts-Effekt
 
-= Anhang C: GNSS-Konstellationsdaten
-
-== Orbitalparameter
-
-Die vier GNSS-Systeme sind in unterschiedlichen Höhen und auf verschiedenen Umlaufbahnen. Die folgende Tabelle enthält die Modellparameter dieser Simulation. Sie ist keine Auswertung eines bestimmten Broadcast-Ephemeriden-Tages.
-
-#table(
-  columns: (1.2fr, 0.9fr, 0.8fr, 1.0fr, 1.0fr, 1.2fr),
-  [*System*], [*Höhe (km)*], [*e*], [*Periode (h)*], [*Geschw. (m/s)*], [*$Delta t_"ges"$ (µs/d)*],
-  [GPS], [20.200], [0.015], [12.0], [3.873], [+38.5],
-  [Galileo], [23.222], [0.000394], [14.1], [3.670], [+40.7],
-  [GLONASS], [19.100], [0.0015], [11.2], [3.954], [+37.6],
-  [BeiDou], [21.528], [0.006801], [12.9], [3.780], [+39.5],
-)
-
-== Herkunft der Exzentrizitäten
-
-Die Exzentrizitäten in der Tabelle sind Modellwerte dieser Simulation, keine Auswertung von Broadcast-Ephemeriden. Reale Werte unterscheiden sich von Satellit zu Satellit. Da die Amplitude proportional zu $e$ ist (siehe unten), ändert sich nur die Größe der begrenzten Effekte, nicht die säkulare Korrektur.
-
-== Exzentrizitäts-Amplituden
+#hinweis[Short version of your derivation of the sin(E) term.]
 
 Die oszillierende Zeitdilatationskorrektur aufgrund der Exzentrizität hat in erster Ordnung die Amplitude:
 
@@ -110,30 +147,50 @@ $T = 2 pi sqrt(a^3 / (G M))$. Beide Formen haben die Dimension einer Zeit:
 $sqrt(G M a) / c^2$ ist eine Zeit. Der Faktor $1 / pi$ ist erforderlich, wenn
 die Amplitude mit $v_"circ"^2 T$ ausgedrückt wird.
 
-Berechnete Amplituden:
 
-#table(
-  columns: (1fr, 1fr, 1fr),
-  [*System*], [*Exzentrizität*], [*Amplitude (ns)*],
-  [GPS], [0.015], [±34],
-  [Galileo], [0.000394], [±0.95],
-  [GLONASS], [0.0015], [±3.4],
-  [BeiDou], [0.006801], [±15.9],
+== Sagnac-Effekt
+
+#hinweis[Why Earth rotation during the signal travel time matters, then your formula.]
+
+Die Sagnac-Fenster-Korrektur basiert auf dem Kreuzprodukt aus dem Rotationsvektor der Erde und der Satellitenposition im ECEF, welches skalar mit dem Positionsvektor des Empfängers im selben ECEF-System multipliziert wird:
+
+$ Delta t_"Sagnac" = frac((bold(Omega)_E times bold(r)_"sat") dot bold(r)_"receiver", c^2) $
+
+wobei $bold(Omega)_E = [0, 0, 7.2921150 times 10^(-5)]$ rad/s (IERS-Standard).
+
+Diese Korrektur ändert sich mit der Satellitenposition. Für Bremen in diesem Modell beträgt der Maximalbetrag etwa $83$ ns (GPS), $92$ ns (Galileo), $79$ ns (GLONASS) und $87$ ns (BeiDou), jeweils $Omega rho_"sat" rho_"receiver" / c^2$.
+
+
+= Vorgehensweise, Materialien und Methoden
+
+#hinweis[About 2.5 pages.]
+== Theorie-Ansatz
+
+#hinweis[Order of your work: derive by hand, compute, code, compare with literature.]
+
+== Modell und Annahmen
+
+#hinweis[Constants with values (table). Circular orbits for the secular part, spherical Earth, equatorial orbits for the bounded part.]
+
+Die vier GNSS-Systeme sind in unterschiedlichen Höhen und auf verschiedenen Umlaufbahnen. Die folgende Tabelle enthält die Modellparameter dieser Simulation. Sie ist keine Auswertung eines bestimmten Broadcast-Ephemeriden-Tages.
+
+#figure(
+  table(
+  columns: (1.2fr, 0.9fr, 0.8fr, 1.0fr, 1.0fr, 1.2fr),
+  [*System*], [*Höhe (km)*], [*e*], [*Periode (h)*], [*Geschw. (m/s)*], [*$Delta t_"ges"$ (µs/d)*],
+  [GPS], [20.200], [0.015], [12.0], [3.873], [+38.5],
+  [Galileo], [23.222], [0.000394], [14.1], [3.670], [+40.7],
+  [GLONASS], [19.100], [0.0015], [11.2], [3.954], [+37.6],
+  [BeiDou], [21.528], [0.006801], [12.9], [3.780], [+39.5],
+),
+  caption: [Modellparameter der vier GNSS-Systeme],
 )
 
-== Vergleich mit Ashby (2003)
+Die Exzentrizitäten in der Tabelle sind Modellwerte dieser Simulation, keine Auswertung von Broadcast-Ephemeriden. Reale Werte unterscheiden sich von Satellit zu Satellit. Da die Amplitude proportional zu $e$ ist (siehe unten), ändert sich nur die Größe der begrenzten Effekte, nicht die säkulare Korrektur.
 
-Ashby berichtet in *Relativity in the Global Positioning System* (Living Reviews in Relativity 6, 1 (2003), DOI: 10.12942/lrr-2003-1) eine mittlere Frequenzverschiebung der Satellitenuhren von $446.47 times 10^(-12)$, das sind $38.57$ μs/Tag. Unsere Rechnung mit $c = 299 792 458$ m/s ergibt $-7.21 + 45.72 = 38.51$ μs/Tag. Die Abweichung von etwa $0.2 %$ entsteht, weil unser Kugelmodell das Quadrupolmoment der Erde und die Rotation der Bodenuhr nicht berücksichtigt.
+== Code-Simulationen
 
-Für den periodischen Effekt nennt Ashby bei $e = 0.01$ eine maximale Größe von etwa $23$ ns. Unsere Formel liefert dafür $2 e sqrt(G M a) / c^2 = 22.9$ ns. Für einen unabhängigen Test mit dem NTS-2-Satelliten nennt er eine gemessene Frequenzabweichung von $+442.5 times 10^(-12)$ gegenüber einer Vorhersage der Allgemeinen Relativität von $+446.5 times 10^(-12)$.
-
-Quelle: https://doi.org/10.12942/lrr-2003-1
-
-#line(length: 100%)
-
-= Anhang D: Simulationsmethodologie
-
-== Strategie zur Frame-Vorberechnung
+#hinweis[Which script produces which result, libraries used. A link to your own runnable program is allowed.]
 
 Anstatt die Orbitalmechanik und Korrektionen während der Animation in Echtzeit zu berechnen, berechnet man alle 240 Frames (24-Stunden-Simulation, 0,1 Stunde pro Frame) beim Start vor. Die Erde dreht sich dabei vereinfacht einmal in 24 Stunden (real: 23 h 56 min). Dieser Ansatz sorgt für:
 
@@ -145,8 +202,6 @@ Für jeden Frame $i$ im Bereich $[0, 239]$:
 
 $ t_i = i times Delta t = i times frac(24 text(" Stunden"), 240) $
 
-== Numerische Toleranzen
-
 Alle numerischen Berechnungen verwenden die folgenden Genauigkeitsvorgaben:
 
 + *Kepler-Solver-Konvergenz:* $|E_(n+1) - E_n| < 10^(-12)$ Radiant
@@ -155,16 +210,19 @@ Alle numerischen Berechnungen verwenden die folgenden Genauigkeitsvorgaben:
 
 Der Kepler-Solver konvergiert bis zur Genauigkeitsgrenze der Maschine in 3–5 Iterationen für alle GPS-ähnlichen Exzentrizitäten ($e < 0.02$).
 
-== Auswahl der Bodenstation
+== Bodenstation und Koordinaten
 
 Für die Animation der begrenzten Effekte verwenden wir Bremen (in Deutschland) als Bodenstation:
 
-#table(
+#figure(
+  table(
   columns: (1.5fr, 1fr),
   [*Parameter*], [*Wert*],
   [Breitengrad], [53.1° N],
   [Längengrad], [8.8° O],
   [Höhe (über Ellipsoid)], [10 m],
+),
+  caption: [Position der Bodenstation Bremen im Modell],
 )
 
 Die WGS84-Umwandlung ergibt ECEF-Koordinaten:
@@ -174,8 +232,6 @@ $ z approx 5.077 times 10^6 text(" m") $
 
 Entfernung vom Erdmittelpunkt: $approx 6.365 times 10^6$ m (wie erwartet für ~53°N Breitengrad).
 
-== Satellitenposition in ECEF
-
 Zur Visualisierung projizieren wir Orbits in die Äquatorebene (vereinfacht, aber geometrisch genau für Animation). Für einen Satelliten bei wahrer Anomalie $nu$ und Orbitalradius $r$:
 
 $ x = r cos(nu) $
@@ -184,17 +240,65 @@ $ z = 0 text(" (vereinfachte äquatoriale Umlaufbahn)") $
 
 Für diese Visualisierung wird die Bahn weiterhin als äquatorial dargestellt; die realen GNSS-Bahnneigungen von ungefähr 55–65° werden nicht simuliert. Für die Sagnac-Berechnung wird die inertiale Satellitenphase jedoch um den Erdrotationswinkel in das vereinfachte ECEF-Modell gedreht. Bremen wird in der inertialen Darstellung mit der Erde mitgedreht.
 
-== Sagnac-Fenster-Berechnung
+== Einstein-Maps
 
-Die Sagnac-Fenster-Korrektur basiert auf dem Kreuzprodukt aus dem Rotationsvektor der Erde und der Satellitenposition im ECEF, welches skalar mit dem Positionsvektor des Empfängers im selben ECEF-System multipliziert wird:
+#hinweis[A few sentences and one screenshot. Say clearly that the time scale (600) and the 45 degree drift direction are chosen for display, not physics.]
 
-$ Delta t_"Sagnac" = frac((bold(Omega)_E times vec(r)_"sat") dot vec(r)_"receiver", c^2) $
+== Rechenkomplexität
 
-wobei $bold(Omega)_E = [0, 0, 7.2921150 times 10^(-5)]$ rad/s (IERS-Standard).
+#hinweis[Candidate to cut. It adds little to your research question.]
 
-Diese Korrektur ändert sich mit der Satellitenposition. Für Bremen in diesem Modell beträgt der Maximalbetrag etwa $83$ ns (GPS), $92$ ns (Galileo), $79$ ns (GLONASS) und $87$ ns (BeiDou), jeweils $Omega rho_"sat" rho_"receiver" / c^2$.
+Für die komplette Simulationssuite mit 7 Outputs:
 
-== Fehlergrenzen
++ Outputs 1–5 (lineare Effekte): $O("Frames" times "Konstellationen")$
++ Outputs 6–7 (begrenzte Effekte): $O("Frames" times "Konstellationen")$ mit Kepler-Solver
++ Animation-Rendering: abhängig von Hardware, FFmpeg-Version, Auflösung und Bitrate; keine Laufzeitmessung liegt vor.
+
+Alle Vorberechnungen laufen beim Start; die Animation wird in Echtzeit bei 10 fps wiedergegeben.
+
+
+= Ergebnisse
+
+#hinweis[About 3.5 pages. Report what came out; judge it in the next chapter. Every figure needs a numbered caption and a mention in the text.]
+== Säkulare Uhrkorrektur für GPS
+
+#hinweis[SR, GR, net, per day. A small table.]
+
+== Vergleich der vier GNSS-Systeme
+
+#hinweis[Chart plus 3 or 4 sentences on why the values differ.]
+
+// #figure(image("../plots/gnss_comparison_chart.png", width: 90%), caption: [...])
+
+== Korrektur in Abhängigkeit von der Höhe
+
+#hinweis[Curve, null altitude, ISS against GPS.]
+
+// #figure(image("../plots/altitude_vs_correction.png", width: 90%), caption: [...])
+
+== Begrenzte Effekte
+
+#hinweis[Amplitudes and the 24 h time series.]
+
+Berechnete Amplituden:
+
+#figure(
+  table(
+  columns: (1fr, 1fr, 1fr),
+  [*System*], [*Exzentrizität*], [*Amplitude (ns)*],
+  [GPS], [0.015], [±34],
+  [Galileo], [0.000394], [±0.95],
+  [GLONASS], [0.0015], [±3.4],
+  [BeiDou], [0.006801], [±15.9],
+),
+  caption: [Amplituden des Exzentrizitätseffekts],
+)
+
+// #figure(image("../outputs/bounded_effects_timeseries.png", width: 100%), caption: [...])
+
+== Entfernungsfehler ohne Korrektur
+
+#hinweis[Say "Entfernungsfehler (Pseudorange)", which is not the same as the final position error.]
 
 Ohne relativistische Korrektionen wächst der Entfernungsfehler linear:
 
@@ -206,22 +310,55 @@ Bei $t = 30$ Tagen: Fehler = 345 km
 
 Wird nur die säkulare Korrektur angewendet, verbleibt durch die begrenzten Effekte ein Restfehler von höchstens etwa $plus.minus 83$ bis $plus.minus 117$ ns ($approx 25$ bis $35$ Meter), je nach System. Das ist die Summe der Maxima von Exzentrizität und Sagnac-Effekt für Bremen im Modell.
 
-== Rechenkomplexität
 
-Für die komplette Simulationssuite mit 7 Outputs:
+= Ergebnisdiskussion
 
-+ Outputs 1–5 (lineare Effekte): $O("Frames" times "Konstellationen")$
-+ Outputs 6–7 (begrenzte Effekte): $O("Frames" times "Konstellationen")$ mit Kepler-Solver
-+ Animation-Rendering: abhängig von Hardware, FFmpeg-Version, Auflösung und Bitrate; keine Laufzeitmessung liegt vor.
+#hinweis[About 1.5 pages.]
+== Vergleich mit Ashby (2003)
 
-Alle Vorberechnungen laufen beim Start; die Animation wird in Echtzeit bei 10 fps wiedergegeben.
+Ashby berichtet in *Relativity in the Global Positioning System* (Living Reviews in Relativity 6, 1 (2003), DOI: 10.12942/lrr-2003-1) eine mittlere Frequenzverschiebung der Satellitenuhren von $446.47 times 10^(-12)$, das sind $38.57$ μs/Tag. Unsere Rechnung mit $c = 299 792 458$ m/s ergibt $-7.21 + 45.72 = 38.51$ μs/Tag. Die Abweichung von etwa $0.2 %$ entsteht, weil unser Kugelmodell das Quadrupolmoment der Erde und die Rotation der Bodenuhr nicht berücksichtigt.
 
-#line(length: 100%)
+Für den periodischen Effekt nennt Ashby bei $e = 0.01$ eine maximale Größe von etwa $23$ ns. Unsere Formel liefert dafür $2 e sqrt(G M a) / c^2 = 22.9$ ns. Für einen unabhängigen Test mit dem NTS-2-Satelliten nennt er eine gemessene Frequenzabweichung von $+442.5 times 10^(-12)$ gegenüber einer Vorhersage der Allgemeinen Relativität von $+446.5 times 10^(-12)$.
 
-= Zusammenfassung der Anhänge
+== Vereinfachungen und Grenzen
+
+#hinweis[What the model leaves out and roughly how much each item matters.]
+
+== Ergebnisrelevanz
+
+#hinweis[What happens in real receivers: a common clock error is partly absorbed by the receiver clock solution, so 11.5 km/day is a pseudorange figure. Expect this question from the jury.]
+
+
+= Fazit und Ausblick
+
+#hinweis[About 0.7 page.]
+== Fazit
+
+#hinweis[Answer each goal from the Einleitung with a number.]
+
+== Ausblick
+
+#hinweis[2 or 3 concrete next steps, for example real broadcast ephemerides.]
+
+
+// ========== Zählt nicht mehr zu den 15 Seiten ==========
+#pagebreak()
+#heading(numbering: none)[Literaturverzeichnis]
+
++ Ashby, Neil: „Relativity in the Global Positioning System“. Living Reviews in Relativity 6, 1 (2003). https://doi.org/10.12942/lrr-2003-1
++ IS-GPS-200N: NAVSTAR GPS Space Segment/Navigation User Segment Interfaces. https://www.gps.gov/technical/icwg/IS-GPS-200N.pdf
+
+#hinweis[Add the Tyson interview, the sources for the constellation data, and map services and libraries used.]
+
+#heading(numbering: none)[Unterstützungsleistungen]
+
+#hinweis[Required: every person, institution and tool, with what each did. This includes the Jugend-forscht-AG, your supervisor, and AI. Describe Claude's part honestly (code, document editing, review, this outline, and anything else). Jugend forscht also asks for this in the upload form.]
+
+/* Nicht mehr verwendet (Anhänge sind nicht erlaubt):
 
 Dieses Dokument enthält:
 
 + *Anhang B:* Die mathematische Grundlage für Orbitalmechanik-Code (Kepler-Solver, Vis-Viva, Orbitalradius)
 + *Anhang C:* Modellparameter, Exzentrizitäts-Amplituden und Vergleich mit Ashby (2003)
 + *Anhang D:* Simulationsmethoden, numerische Toleranzen und Fehlergrenzen
+*/
