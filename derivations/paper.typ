@@ -58,8 +58,6 @@ Mithilfe dieser Methoden konnte ich die Nullpunkt-Höhe für mein Modell vorhers
 
 == Ideenfindung
 
-#hinweis[About 0.5 page. Cite the interview. Check the leap second link: what do leap seconds have to do with relativity, and in which direction are they applied to GPS time? Make the step to your actual question explicit.]
-
 Das Projekt wurde in der "Jugend-Forscht-AG" am Kippenberg-Gymnasium konzipiert. Auf der Suche nach physikorientierte Projektideen stieß ich auf ein Interview mit dem bekanntem Physiker Neil deGrasse Tyson im Jahr 2012, wo er seine Vorliebe zu Apple-Geräten erklärte.
 
 Einer seiner Gründe war, dass iPhones die empfangene GPS-Zeit mit der Addition von Schaltsekunden korrigierte, wobei Android-Smartphones damals dies nicht taten.
@@ -68,8 +66,9 @@ Daher habe ich die Frage gestellt, woher diese Schaltsekunden kommen und was fü
 
 == Fragestellung und Zielsetzung
 
-#hinweis[About 0.3 page. State the research question in one sentence, then 2 or 3 goals that your Fazit answers one by one.]
+Die Forschungsfrage für das Projekt lautet: Wie groß sind die relativistischen Uhrkorrekturen in GPS, Galileo, GLONASS und BeiDou, welche Höhe hebt SR (der Effekt der speziellen Relativität) und GR (der Effekt der allgemeinen Relativität) auf, und wie groß sind die periodischen Restfehler?
 
+Ziel des Projekts ist es also, diese Uhrkorrekturen mathematisch abzuleiten und zu berechnen, die sogenannte "Nullpunkthöhe" -- wo sich SR und GR gegenseitig aufheben -- zu finden und die periodischen Restfehler von den anderen Effekten zu unterscheiden. Die Visualisierung dieser Effekte und Ergebnisse ist ebenfalls wichtig und wird später im Projekt erläutert.
 
 = Hintergrund und theoretische Grundlagen
 
