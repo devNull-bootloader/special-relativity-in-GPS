@@ -47,14 +47,14 @@
 
 == Kurzfassung
 
-#hinweis[About 0.5 page. Your text is below. Add one or two sentences on the main result.]
-
-In diesem Projekt untersuche ich, warum Uhrkorrekturen in GNSS-Systeme, die durch Einsteins Relativitätstheorie entstehen, nötig sind und was genau ohne diese Korrekturen passieren würde.
-
+In diesem Projekt untersuche ich, warum Uhrkorrekturen in GNSS-Systemen, die durch Einsteins Relativitätstheorie entstehen, notwendig sind und welche Folgen ein Verzicht auf diese Korrekturen hätte.
 Für die Vorgehensweise und Visualisierung habe ich verschiedene Methoden verwendet, unter anderem:
-- Python-Simulationen mit Hilfe von `matplotlib` und `ffmpeg`
-- physikalische/mathematische Methoden, wie z.B. die Newton-Raphson-Iteration und die Taylorreihenentwicklung
-- numerische Datenananalyse und Komputationen von öffentliche Daten zu GNSS-Systemen
+
+- Python-Simulationen mithilfe von `matplotlib` und `ffmpeg`
+- physikalisch-mathematische Methoden, wie z. B. die Newton-Raphson-Iteration und die Taylorreihenentwicklung
+- numerische Datenanalyse und Berechnungen auf Basis öffentlicher Daten zu GNSS-Systemen
+
+Mithilfe dieser Methoden konnte ich die Nullpunkt-Höhe für mein Modell vorhersagen sowie verifizieren und die einzelnen relativistischen Effekte systematisch nach ihrer Art einordnen. Darüber hinaus habe ich sowohl die Wirkungen dieser begrenzten Effekte als auch die durch Zeitdilatationseffekte entstehenden Entfernungsfehler berechnet und visualisiert.
 
 == Ideenfindung
 
