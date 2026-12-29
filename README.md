@@ -2,6 +2,14 @@
 
 What happens to GPS if you leave Einstein out? This project works out why satellite clocks need relativistic corrections, derives them from scratch, and simulates what goes wrong without them.
 
+## Live site
+
+Everything runs in your browser, no installation needed:
+
+**https://devNull-bootloader.github.io/special-relativity-in-GPS/**
+
+The site has the simulations and Einstein-Maps. The Python code runs in the browser with Pyodide, so the first load takes a moment while it downloads. There is an English/German switch at the top of each page, and English is the default. The language only changes the interface text. The plots and animations keep their English labels, the same as the videos in `outputs/`.
+
 ## TL;DR
 
 A GPS satellite clock is pulled in two directions at once:
@@ -32,7 +40,7 @@ I also look at Galileo, GLONASS and BeiDou, and at the smaller effects that don'
 │   └── derivations.pdf
 ├── outputs/                 generated text and animations
 ├── plots/                   generated figures
-├── simulations/
+├── simulations/             Python simulations (reference versions, run from the command line)
 │   ├── altitude_correction_curve.py
 │   ├── bounded_effects_animation.py
 │   ├── bounded_effects_timeseries.py
@@ -41,7 +49,7 @@ I also look at Galileo, GLONASS and BeiDou, and at the smaller effects that don'
 │   ├── gps_derivation_printout.py
 │   ├── multi_orbit_time_dilation.py
 │   └── position_error_animation.py
-├── einstein-maps/           the interactive demo (see below)
+├── einstein-maps/           the Flask version of Einstein-Maps (runs locally)
 │   ├── server/
 │   │   ├── error_model.py
 │   │   └── app.py
@@ -52,7 +60,11 @@ I also look at Galileo, GLONASS and BeiDou, and at the smaller effects that don'
 └── references/              source material
 ```
 
-## Running it
+The `site` branch holds the browser version. It contains the same physics in `py/`, with the plotting code turned into functions that return images or data.
+
+## Running it locally
+
+Clone the repo and install the Python dependencies:
 
 ```bash
 git clone https://github.com/devNull-bootloader/special-relativity-in-GPS.git
@@ -60,26 +72,23 @@ cd special-relativity-in-GPS
 python -m pip install -r requirements.txt
 ```
 
-Every script runs from the repository root, for example:
+The simulation scripts run from the repository root, for example:
 
 ```bash
 python simulations/altitude_correction_curve.py
 python simulations/gnss_comparison_chart.py
 ```
 
-Or go to the main site for this whole repo to access all simulations [here](https://devNull-bootloader.github.io/special-relativity-in-GPS/). Currently still in German, although the English version will come soon (or may replace the German version).
+To run the browser version on your own machine, check out the `site` branch and start a simple web server in its folder:
 
-The derivations are written in Typst. Open them with Tinymist in VS Code or compile with the Typst CLI.
+```bash
+git checkout site
+python -m http.server 8000
+```
 
-## Einstein-Maps
+Then open `http://localhost:8000`.
 
-A small navigation app for showing the problem to people. You type in a destination and it gives you a route, but the starting point is wrong by exactly the amount the relativistic clock error would cause. You can switch between GPS, Galileo, GLONASS and BeiDou, and between three modes:
-
-- Voll: all corrections applied, no error.
-- Nur säkular: only the small bounded effects are left (tens of meters).
-- Keine: no correction at all, and the error climbs towards 11.5 km.
-
-Start locally it with:
+To run the Flask version of Einstein-Maps instead:
 
 ```bash
 python einstein-maps/server/app.py
@@ -87,7 +96,15 @@ python einstein-maps/server/app.py
 
 Then open `http://localhost:5000`.
 
-_(In progress: Porting Einstein-Maps to the repo page)_
+The derivations are written in Typst. Open them with Tinymist in VS Code or compile them with the Typst CLI.
+
+## Einstein-Maps
+
+A small navigation app for showing the problem to people. You type in a destination and it gives you a route, but the starting point is wrong by exactly the amount the relativistic clock error would cause. You can switch between GPS, Galileo, GLONASS and BeiDou, and between three modes:
+
+- Full: all corrections applied, no error.
+- Secular only: only the small bounded effects are left (tens of meters).
+- None: no correction at all, and the error climbs towards 11.5 km.
 
 Some notes on what is real and what is simplified:
 
@@ -95,8 +112,9 @@ Some notes on what is real and what is simplified:
 - Time is sped up so that 1 second is 10 minutes. Otherwise nobody would see an error that grows over a day.
 - The real error is a range error for one satellite. The app turns it into a position offset in a fixed direction (45°). A real receiver would combine several satellites and absorb part of this in its own clock.
 - The eccentricities are model values, not taken from broadcast ephemerides. Real satellites differ from each other.
+- The starting location is FIXED. It points to a building in Bremen, Germany called "Haus der Wissenschaft", meaning House of Science in English. Future updates may or may not remove this restriction ツ
 
-Also, the app uses a single, unified clock for all users. You may say it's a bug, although I'd call it a fun quirk ;-)
+In the Flask version, the app uses a single clock for all users, so one reset affects everyone. On the live site every visitor has their own clock. You may call that a bug, although I'd call it a fun quirk ;-)
 
 ## Checking my numbers
 
@@ -106,6 +124,7 @@ My result for the average clock shift is 38.51 µs/day. Ashby (2003) gives 38.57
 
 - Add verification scripts with expected numeric results.
 - Compare more orbital parameters and, ideally, real ephemeris data.
+- Possibly replace the German text with English on the live site.
 
 ## (heavily used) Reference
 
