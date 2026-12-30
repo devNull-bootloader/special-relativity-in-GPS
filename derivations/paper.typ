@@ -76,6 +76,13 @@ Ziel des Projekts ist es also, diese Uhrkorrekturen mathematisch abzuleiten und 
 == Wie GPS die Position bestimmt
 
 #hinweis[Signal travel time, pseudorange, why a clock error becomes a distance error. A small sketch helps.]
+Jeder GNSS-Satellit besitzt Atomuhren und sendet ein Signal aus, was mit der Übertragungszeit $t_s$ und der Umlaufbahnposition des Satellits gekennzeichnet ist. Die Ankunftszeit $t_r$ dieses Signals wird von dem Empfänger auf der Erde gespeichert. Nun wird $t_s$ von $t_r$ subtrahiert um die Reisezeit näherungsweise zu bestimmen und die Differenz mit der Lichtgeschwindigkeit multipliziert.
+
+Da Distanz und Zeit mit der Lichtgeschwindigkeit über
+
+$ Delta d = c dot.op Delta t $
+
+verknüpft sind, wird ein Zeitfehler zu ein Entfernungsfehler. Bei einem Zeitfehler von $1 mu$s entsteht ein Entfernungsfehler von ca. 300 m.
 
 == Spezielle Relativität
 
