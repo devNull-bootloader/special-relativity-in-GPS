@@ -75,7 +75,6 @@ Ziel des Projekts ist es also, diese Uhrkorrekturen mathematisch abzuleiten und 
 #hinweis[About 5 pages in total. Only what the reader needs to follow your results.]
 == Wie GPS die Position bestimmt
 
-#hinweis[Signal travel time, pseudorange, why a clock error becomes a distance error. A small sketch helps.]
 Jeder GNSS-Satellit besitzt Atomuhren und sendet ein Signal aus, was mit der Übertragungszeit $t_s$ und der Umlaufbahnposition des Satellits gekennzeichnet ist. Die Ankunftszeit $t_r$ dieses Signals wird von dem Empfänger auf der Erde gespeichert. Nun wird $t_s$ von $t_r$ subtrahiert um die Reisezeit näherungsweise zu bestimmen und die Differenz mit der Lichtgeschwindigkeit multipliziert.
 
 Da Distanz und Zeit mit der Lichtgeschwindigkeit über
@@ -83,6 +82,12 @@ Da Distanz und Zeit mit der Lichtgeschwindigkeit über
 $ Delta d = c dot.op Delta t $
 
 verknüpft sind, wird ein Zeitfehler zu ein Entfernungsfehler. Bei einem Zeitfehler von $1 mu$s entsteht ein Entfernungsfehler von ca. 300 m.
+
+Dabei muss man jedoch auch den Pseudorange berücksichtigen, welches die rohe, scheinbare Entfernung ist, bevor der Uhrfehler ausgeglichen wird. Handys und andere alltägliche Empfänger verwenden billige Quartzoszillatoren statt Atomuhren, also verschiebt ihr Zeitabweichung $delta t_r$ die Messdaten jedes Satellitens um ungefähr denselben Betrag:
+
+$ rho_i = d_i + c dot.op delta t_r + "Abweichungen"_i $
+
+Hier ist $d_i$ die tatsächliche geometrische Entfernung zum Satelliten $i$, und die zusätzlichen Abweichungen entstehen, unter anderem wegen atmosphärischen Verzögerungen, Fehler bei Satellitenuhren und Ephemeriden sowie Mehrwegreflexionen. Da $delta t_r$ neben den drei Koordinaten ($x$, $y$, $z$) eine weitere Unbekannte darstellt, benötigt man mindestens vier Satelliten, um gleichzeitig sowohl den Standort als auch die Zeitabweichung zu bestimmen.
 
 == Spezielle Relativität
 
