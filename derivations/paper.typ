@@ -110,6 +110,24 @@ wobei der Lorenzfaktor $gamma$ definiert ist durch:
 
 $ gamma = frac(1, sqrt(1 - frac(v^2, c^2))) $
 
+Da für GPS-Satelliten $frac(v^2, c^2) << 1$ gilt, lässt sich der Lorenzfaktor $gamma$ mithilfe der Taylor-Reihenentwicklung annähern:
+
+$ gamma approx 1 + frac(v^2, 2 c^2) $
+
+Setzt man diese Näherung in den Zusammenhang für die Eigenzeit $t_0 = frac(t, gamma)$ ein, zeigt sich direkt, dass die Uhr an Bord des Satelliten im Vergleich zu einer Uhr auf der Erde langsamer läuft:
+
+$ t_0 approx t(1 - frac(v^2, 2 c^2)) $
+
+Multipliziert man also die relative Zeitabweichung $-frac(v^2, 2 c^2)$ mit der Anzahl der Sekunden eines Tages (86400 s), erhält man die tägliche speziell-relativistische Zeitdilatation $Delta t_"SR"$:
+
+$ Delta t_"SR" = -frac(v^2, 2 c^2) dot.op 86400 "s" $
+
+Setzt man für GPS-Satelliten eine typische Bahngeschwindigkeit von $v approx 3873 "m/s"$ sowie die Lichtgeschwindigkeit $c = 2,998 dot.op 10^8 "m/s"$ ein, ergibt sich:
+
+$ Delta t_"SR" approx -7,2 mu"s/Tag" $
+
+Das Minuszeichen verdeutlicht hierbei, dass die Satellitenuhr aus Sicht der Erde nachgeht. Ohne eine entsprechende Korrektur würde allein dieser Effekt nach der oben gezeigten Beziehung $Delta d = c dot.op Delta t$ bereits zu einem Positionsfehler von über $2"km"$ pro Tag führen.
+
 == Allgemeine Relativität
 
 #hinweis[Schwarzschild weak field, ratio of the two clock rates, formula per day. Say what you derived yourself and what you took from literature.]
