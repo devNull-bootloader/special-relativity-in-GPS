@@ -92,6 +92,23 @@ Hier ist $d_i$ die tatsächliche geometrische Entfernung zum Satelliten $i$, und
 == Spezielle Relativität
 
 #hinweis[Your light clock derivation, gamma, the approximation for small v, the formula per day. Source: derivations.typ.]
+Um die spezielle relativistische Zeitdilatation für eine GPS-Satelliten bis auf den täglichen Versatz genau abzuleiten, habe ich ein Gedankenexperiment entworfen, bei dem ein einzelnes Photon zwischen zwei parallelen, idealen Spiegeln im Abstand $L$ hin- und herreflektiert wird.
+
+Im Ruhesystem des Satellitens legt das Photon für einen vollständigen Hin- und Rückweg senkrecht zwischen den Spiegeln die Strecke $2L$ zurück. Mit der konstanten Lichtgeschwindigkeit $c$ ergibt sich die Eigenzeit $t_0 = frac(2L, c)$.
+
+Aus Sicht eines Beobachters auf der Erde bewegt sich der Satellit jedoch mit der Geschwindigkeit $v$ weiter, sodass das Photon einer diagonalen Bahnkurve folgt. Betrachten man den halben Weg bis zum oberen Spiegel, bilden der Spiegelabstand $L$, die horizontale Bewegungen des Satelliten $frac(v t, 2)$ und der schräge Lichtweg $frac(c t, 2)$ ein rechtwinkliges Dreieck, welches sich mithilfe des Satzes des Pythagoras als
+
+$ L^2 + (frac(v t, 2))^2 = (frac(c t, 2))^2 $
+
+formulieren lässt.
+
+Löst man die Gleichung nun nach auf der Erde gemessener Zeit $t$ auf, ergibt sich:
+
+$ t = frac(2L, sqrt(c^2 - v^2)) = t_0 dot.op gamma $
+
+wobei der Lorenzfaktor $gamma$ definiert ist durch:
+
+$ gamma = frac(1, sqrt(1 - frac(v^2, c^2))) $
 
 == Allgemeine Relativität
 
