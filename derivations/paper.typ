@@ -91,7 +91,6 @@ Hier ist $d_i$ die tatsächliche geometrische Entfernung zum Satelliten $i$, und
 
 == Spezielle Relativität
 
-#hinweis[Your light clock derivation, gamma, the approximation for small v, the formula per day. Source: derivations.typ.]
 Um die spezielle relativistische Zeitdilatation für eine GPS-Satelliten bis auf den täglichen Versatz genau abzuleiten, habe ich ein Gedankenexperiment entworfen, bei dem ein einzelnes Photon zwischen zwei parallelen, idealen Spiegeln im Abstand $L$ hin- und herreflektiert wird.
 
 Im Ruhesystem des Satellitens legt das Photon für einen vollständigen Hin- und Rückweg senkrecht zwischen den Spiegeln die Strecke $2L$ zurück. Mit der konstanten Lichtgeschwindigkeit $c$ ergibt sich die Eigenzeit $t_0 = frac(2L, c)$.
@@ -130,7 +129,15 @@ Das Minuszeichen verdeutlicht hierbei, dass die Satellitenuhr aus Sicht der Erde
 
 == Allgemeine Relativität
 
-#hinweis[Schwarzschild weak field, ratio of the two clock rates, formula per day. Say what you derived yourself and what you took from literature.]
+Neben der hohen Bahngeschwindigkeit beeinflusst auch das Gravitationsfeld der Erde den Gang der Satellituhren. Da sich die Satelliten in einer Höhe von rund 20200$"km"$ in einem deutlich schwächeren Gravitationspotenzial befinden als ein Empfänger auf der Erdoberfläche, vergeht die Zeit dort schneller.
+
+Ausgangspunkt für die Beschreibung dieses Effekts ist die Zeitkomponente der Schwarzschild-Metrik für eine kugelsymmetrische Erde aus der Allgemeinen Relativitätstheorie:
+
+$ g_"tt" = 1 - frac(r_s, r) quad"mit"quad r_s = frac(2G M, c^2) $
+
+Hiermit beschreibt $r_s$ den Schwarzschild-Radius der Erde, $G$ die Gravitationskonstante und $M$ die Erdmasse. Eine ruhende Uhr im Abstand $r$ vom Erdmittelpunkt misst im Vergleich zur Koordinatenzeit $d t$ die Eigenzeit $d tau = sqrt(1 - frac(r_s, r))d t$. Da der Schwarzschild-Radius der Erde mit $r_s approx 8,87"mm"$ extrem klein im Vergleich zu dem Erdradius ist ($r_s << r$), lässt sich die Wurzel durch eine Taylor-Entwicklung erster Ordnung annähern:
+
+$ sqrt(1 - frac(r_s, r)) approx 1 - frac(r_s, 2r) $
 
 == Nettokorrektur und Nullpunkt-Höhe
 
