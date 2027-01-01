@@ -139,6 +139,30 @@ Hiermit beschreibt $r_s$ den Schwarzschild-Radius der Erde, $G$ die Gravitations
 
 $ sqrt(1 - frac(r_s, r)) approx 1 - frac(r_s, 2r) $
 
+Um den Unterschied zwischen einer Uhr im Orbit ($r_"orbit"$) und einer Uhr auf der Erdoberfläche ($R_E$) zu bestimmen, setzt man ihre jeweiligen Eigenzeitraten ins Verhältnis:
+
+$ frac(d tau_"sat", d tau_"ground") = frac(sqrt(1 - frac(r_s, r_"orbit")), sqrt(1 - frac(r_s, R_E))) $
+
+Wendet man hierauf die oben gefundene Näherung sowie die algebraische Vereinfachung $frac(1 - x, 1- y) approx 1 - x + y$ für kleine $x, y$ an, erhält man eine lineare Näherungsformel:
+
+$ frac(d tau_"sat", d tau_"ground") approx 1 + frac(r_s, 2)(frac(1, R_E) - frac(1, r_"orbit")) $
+
+Zieht man von diesem Verhältnis den Wert $1$ ab, bleibt der relative Gangunterschied übrig. Multipliziert mit der Sekundenzahl eines Tages ($86400 "s"$) ergibt sich die tägliche allgemein-relativistische Zeitabweichung $Delta t_"GR"$:
+
+$ Delta t_"GR" = frac(r_s, 2)(frac(1, R_E) - frac(1, r_"orbit")) dot.op 86400"s" $
+
+Setzt man die entsprechenden Werte für die Erde und die GPS-Umlaufbahn ein ($r_s = 8,87 dot.op 10^(-3) "m", R_E = 6,371 dot.op 10^6 "m"$ und $r_"orbit" = 26,57 dot.op 10^6 "m"$), folgt:
+
+$ Delta t_"GR" approx +45,7 mu"s/Tag" $
+
+Das positive Vorzeichen zeigt, dass die Satellitenuhr aufgrund der geringeren Gravitation im Orbit schneller läuft als eine Vergleichsuhr am Boden.
+
+Betrachten man nun beide relativistischen Effekte gemeinsam, überwiegt der Einfluss der Allgemeinen Relativitätstheorie deutlich. Aus der Summe der geschwindigkeitsbedingten Verlangsamung ($Delta t_"SR" approx -7,2 mu"s/Tag"$) und der gravitativen Beschleunigung ($Delta t_"GR" approx +45,7 mu"s/Tag"$) ergibt sich eine gesamte tägliche Zeitabweichung von:
+
+$ Delta t_"gesamt" = Delta t_"SR" + Delta t_"GR" approx +38,5 mu"s/Tag" $
+
+Ohne eine gezielte Anpassung der Uhrenfrequenz vor dem Start der Satelliten würde dieser Nettoeffekt jeden Tag zu einem wachsenden Positionsfehler von über $11"km"$ führen.
+
 == Nettokorrektur und Nullpunkt-Höhe
 
 #hinweis[Add SR and GR. Derive r = 3R_E/2 and name its assumptions (ground clock at rest, spherical Earth).]
