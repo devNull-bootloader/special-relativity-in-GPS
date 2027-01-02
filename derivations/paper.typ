@@ -157,15 +157,38 @@ $ Delta t_"GR" approx +45,7 mu"s/Tag" $
 
 Das positive Vorzeichen zeigt, dass die Satellitenuhr aufgrund der geringeren Gravitation im Orbit schneller läuft als eine Vergleichsuhr am Boden.
 
-Betrachten man nun beide relativistischen Effekte gemeinsam, überwiegt der Einfluss der Allgemeinen Relativitätstheorie deutlich. Aus der Summe der geschwindigkeitsbedingten Verlangsamung ($Delta t_"SR" approx -7,2 mu"s/Tag"$) und der gravitativen Beschleunigung ($Delta t_"GR" approx +45,7 mu"s/Tag"$) ergibt sich eine gesamte tägliche Zeitabweichung von:
-
-$ Delta t_"gesamt" = Delta t_"SR" + Delta t_"GR" approx +38,5 mu"s/Tag" $
-
-Ohne eine gezielte Anpassung der Uhrenfrequenz vor dem Start der Satelliten würde dieser Nettoeffekt jeden Tag zu einem wachsenden Positionsfehler von über $11"km"$ führen.
-
 == Nettokorrektur und Nullpunkt-Höhe
 
 #hinweis[Add SR and GR. Derive r = 3R_E/2 and name its assumptions (ground clock at rest, spherical Earth).]
+Betrachtet man nun beide relativistischen Effekte gemeinsam, überwiegt der Einfluss der Allgemeinen Relativitätstheorie deutlich. Aus der Summe der geschwindigkeitsbedingten Verlangsamung ($Delta t_"SR" approx -7,2 mu"s/Tag"$) und der gravitativen Beschleunigung ($Delta t_"GR" approx +45,7 mu"s/Tag"$) ergibt sich eine gesamte tägliche Zeitabweichung von:
+
+$ Delta t_"gesamt" = Delta t_"SR" + Delta t_"GR" approx +38,5 mu"s/Tag" $
+
+Ohne eine gezielte Anpassung der Uhrenfrequenz vor dem Start der Satelliten würde dieser Nettoeffekt jeden Tag zu einem wachsenden Positionsfehler von rund $11"km"$ führen.
+
+Da Spezielle und Allgemeine Relativitätstheorie jedoch in entgegengesetzte Richtungen wirken, lässt sich inm vereinfachten sphärischen Schwachfeldmodell ein kritischer Bahnradius $r$ bestimmen, bei dem sich beide Effekte exakt aufheben ($Delta t_"SR" + Delta t_"GR" = 0$). Setzt man für eine Kreisbahn die Orbitalgeschwindigkeit $v^2 = frac(G M, r)$ sowie den Schwarzschild-Radius $r_s = frac(2G M, c^2)$ in die beiden Schwachfeld-Näherungen ein, ergibt sich der Gleichgewichtspunkt wie folgt hergeleitet:
+
+$
+  Delta t_"SR" + Delta t_"GR" = 0 \
+  -frac(v^2, 2 c^2) + frac(r_S, 2)(frac(1, R_E) - frac(1, r)) = 0 \
+  -frac(G M, 2 c^2 r) + frac(G M, c^2)(frac(1, R_E) - frac(1, r)) = 0 \
+  -frac(1, 2r) - frac(1, r) + frac(1, R_E) = 0 \
+  frac(1, R_E) = frac(3, 2r) \
+  r = frac(3 R_E, 2) approx frac(3 dot.op 6371 "km", 2) approx 9557 "km"
+$
+
+Zieht man davon den Erdradius $R_E$ ab, ergibt sich eine kritische Bahnhöhe über der Erdoberfläche von:
+
+$ h = r - R_E approx 9557 "km" - 6371 "km" = 3186 "km" $
+
+Diese sogenannte Nullpunkt-Höhe stellt keinen geplanten Orbit dar, sondern dient als anschauliche Schwelle für das Vorzeichen des Nettoeffekts. Eine Satellitenuhr in $h approx 3186"km"$ Höhe läuft in erster Näherung genauso schnell wie eine Referenzuhr auf der Erde. Darunter bewegt sich der Satellit so schnell, dass die geschwindigkeitsbedingte Verlangsamung überwiegt ($Delta t_"gesamt" < 0$), während darüber die gravitative Zeitdilatation dominiert ($Delta t_"gesamt" > 0$). Da GPS-Satelliten mit $h approx 20200"km"$ deutlich oberhalb dieser Schwelle fliegen, gehen ihre Atomuhren nicht langsamer, sondern schneller als Uhren auf der Erde.
+
+Dabei ist dieser Wert von $3186"km"$ bewusst eine Näherung erster Ordnung und kein exakter Messwert. Er beruht auf drei vereinfachenden Annahmen:
+- die Bodenuhr wird als ruhend in einem nicht rotierenden Bezugssystem angenommen
+- die Erde wird als ideale Kugel mit Radius $R_E$ ohne Abplattung und Quadrupolmoment modelliert
+- es werden nur Terme erster Ordnung in $frac(G M, c^2 r)$ berücksichtigt
+
+Auf diese Modellgrenzen wird in der Ergebnisdiskussion erneut eingegangen.
 
 == Orbitalradius bei wahrer Anomalie
 
